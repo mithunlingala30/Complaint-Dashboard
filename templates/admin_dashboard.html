@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="stats">
+    <div class="stat"><h3>{{ total }}</h3><p>Total</p></div>
+    <div class="stat"><h3>{{ pending }}</h3><p>Pending</p></div>
+    <div class="stat"><h3>{{ progress }}</h3><p>In Progress</p></div>
+    <div class="stat"><h3>{{ resolved }}</h3><p>Resolved</p></div>
+</div>
+
+<div class="table-card">
+    <h3>All Complaints</h3>
+    <table>
+        <tr>
+            <th>ID</th><th>User</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Decision</th>
+        </tr>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.user.name }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.category }}</td>
+            <td>{{ c.priority }}</td>
+            <td><span class="status">{{ c.status }}</span></td>
+            <td><a href="{{ url_for('update_complaint', complaint_id=c.id) }}">Update</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No complaints available.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

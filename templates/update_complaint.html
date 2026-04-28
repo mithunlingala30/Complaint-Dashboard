@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+    <h2>Update Complaint Decision</h2>
+    <p><b>Complaint:</b> {{ complaint.title }}</p>
+    <p><b>User:</b> {{ complaint.user.name }}</p>
+    <form method="POST">
+        <label>Status</label>
+        <select name="status">
+            {% for s in ['Pending', 'In Progress', 'Approved', 'Rejected', 'Resolved'] %}
+                <option value="{{ s }}" {% if complaint.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <label>Admin Decision / Remarks</label>
+        <textarea name="decision" rows="6" required>{{ complaint.decision }}</textarea>
+        <button class="btn" type="submit">Save Decision</button>
+    </form>
+</div>
+{% endblock %}

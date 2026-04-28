@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+    <h2>Submit Complaint</h2>
+    <form method="POST">
+        <label>Complaint Title</label>
+        <input type="text" name="title" required>
+        <label>Category</label>
+        <select name="category" required>
+            <option value="Technical Issue">Technical Issue</option>
+            <option value="Service Issue">Service Issue</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Staff/Department">Staff/Department</option>
+            <option value="Other">Other</option>
+        </select>
+        <label>Priority</label>
+        <select name="priority" required>
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+        </select>
+        <label>Description</label>
+        <textarea name="description" rows="6" required></textarea>
+        <button class="btn" type="submit">Submit Complaint</button>
+    </form>
+</div>
+{% endblock %}

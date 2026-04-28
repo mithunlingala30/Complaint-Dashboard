@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="details-card">
+    <h2>{{ complaint.title }}</h2>
+    <p><b>Category:</b> {{ complaint.category }}</p>
+    <p><b>Priority:</b> {{ complaint.priority }}</p>
+    <p><b>Status:</b> <span class="status">{{ complaint.status }}</span></p>
+    <p><b>Description:</b></p>
+    <p>{{ complaint.description }}</p>
+    <p><b>Admin Decision:</b></p>
+    <div class="decision-box">{{ complaint.decision }}</div>
+    <p><b>Submitted:</b> {{ complaint.created_at.strftime('%d-%m-%Y %H:%M') }}</p>
+</div>
+{% endblock %}

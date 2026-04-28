@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Smart Complaint Management with Admin Decision Tracking</h1>
+        <p>Submit complaints online, track progress, and receive transparent decisions from admin.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn-outline">Login</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>Project Features</h3>
+        <p>✔ User Registration</p>
+        <p>✔ Complaint Submission</p>
+        <p>✔ Admin Dashboard</p>
+        <p>✔ Status & Decision Update</p>
+    </div>
+</section>
+{% endblock %}

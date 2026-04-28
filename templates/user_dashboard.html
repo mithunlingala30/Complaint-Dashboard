@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+    <h2>Welcome, {{ session.get('name') }}</h2>
+    <a href="{{ url_for('new_complaint') }}" class="btn">Submit New Complaint</a>
+</div>
+
+<div class="table-card">
+    <h3>My Complaints</h3>
+    <table>
+        <tr>
+            <th>ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th>
+        </tr>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.category }}</td>
+            <td>{{ c.priority }}</td>
+            <td><span class="status">{{ c.status }}</span></td>
+            <td><a href="{{ url_for('view_complaint', complaint_id=c.id) }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No complaints submitted yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
